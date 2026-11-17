@@ -42,7 +42,7 @@ pip install requests        # Python
 
 ## Barcode API
 
-Generate a barcode image via GET. Output: SVG (default) or PNG. Supports 25+ formats: EAN-13, Code 128, ITF-14, GS1-128, postal codes and more.
+Generate a barcode image via GET. Output: SVG (default) or PNG. Supports 25+ formats: EAN-13, Code 128, ITF-14, GS1-128, postal codes and more. Example: ?data=4006381333931&type=ean13
 
 `GET https://api.chartquery.com/v1/barcode` · **3 credits per request** · [API reference](https://app.chartquery.com/openapi)
 
@@ -50,8 +50,8 @@ Generate a barcode image via GET. Output: SVG (default) or PNG. Supports 25+ for
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `data` | query | string | ✅ | The data to encode in the barcode. Examples by type: |
-| `type` | query | string (`code128`, `code39`, `code39ext`, `code93`, `code93ext`, `ean13`) | — | Barcode format. Default: `code128`. |
+| `data` | query | string | ✅ | The data to encode in the barcode. Always a string (including all-digit GTINs). Examples by type: |
+| `type` | query | string (`code128`, `ean13`, `ean8`, `upca`, `upce`, `code39`) | — | Barcode format. Default: `code128`. |
 | `height` | query | number | — | Bar height in pixels. Default: 80. Typical values: 50 (compact), 80 (standard), 100–120 (tall labels). Example: ?height=100 |
 | `color` | query | string | — | Bar color as a CSS color string. Default: #000. Examples: ?color=%231e293b (dark slate), ?color=%230f172a (near black), ?color=%237c3aed (purple), ?color=%23dc2626 (red). Use %23 to URL-encode the # character. |
 | `show_text` | query | boolean | — | Show human-readable text below the bars. Example: ?show_text=true. Combine with font_size and text_align for print labels. |
@@ -74,7 +74,7 @@ Generate a barcode image via GET. Output: SVG (default) or PNG. Supports 25+ for
 | `title` | query | string | — | SVG <title> element for tooltip and accessibility. Example: ?title=Product+Barcode |
 | `desc` | query | string | — | SVG <desc> element for extended accessibility description. Example: ?desc=EAN-13+encoding+GTIN+for+Nivea+cream+75ml |
 | `format` | query | string (`svg`, `png`) | — | Output format. Default: svg. Use png to get a raster image. SVG is lossless and scalable; PNG is pixel-based and suitable for email, PDF or messaging. Example: ?format=png |
-| `share` | query | boolean (`false`, `true`) | — | Set share=true to persist the config and receive JSON instead of an image: { id, render_url, view_url, embed_url, expires_in }. Free plan: 3-day expiry with watermark. Paid plan: 6-month expiry, no branding. |
+| `share` | query | boolean | — | Set share=true to persist the config and receive JSON instead of an image: { id, render_url, view_url, embed_url, expires_in }. Free plan: 3-day expiry with watermark. Paid plan: 6-month expiry, no branding. |
 
 ### Python example
 
