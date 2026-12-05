@@ -50,31 +50,31 @@ Generate a barcode image via GET. Output: SVG (default) or PNG. Supports 25+ for
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `data` | query | string | ✅ | The data to encode in the barcode. Always a string (including all-digit GTINs). Examples by type: |
-| `type` | query | string (`code128`, `ean13`, `ean8`, `upca`, `upce`, `code39`) | — | Barcode format. Default: `code128`. |
-| `height` | query | number | — | Bar height in pixels. Default: 80. Typical values: 50 (compact), 80 (standard), 100–120 (tall labels). Example: ?height=100 |
-| `color` | query | string | — | Bar color as a CSS color string. Default: #000. Examples: ?color=%231e293b (dark slate), ?color=%230f172a (near black), ?color=%237c3aed (purple), ?color=%23dc2626 (red). Use %23 to URL-encode the # character. |
-| `show_text` | query | boolean | — | Show human-readable text below the bars. Example: ?show_text=true. Combine with font_size and text_align for print labels. |
-| `text_position` | query | string (`bottom`, `top`) | — | Position of the human-readable text label. Default: bottom. Example: ?text_position=top |
-| `text_align` | query | string (`center`, `left`, `right`) | — | Horizontal alignment of the text label. Default: center. Example: ?text_align=left |
-| `font_size` | query | number | — | Font size of the text label in pixels. Default: 14. Example: ?font_size=12 |
-| `font_family` | query | string | — | Font family of the text label. Default: monospace. Examples: ?font_family=monospace, ?font_family=sans-serif, ?font_family=Arial |
-| `bar_width` | query | number | — | Width multiplier per module (bar). Default: 2. Increase for wider, more scannable barcodes. Example: ?bar_width=3 |
-| `bar_gap` | query | number | — | Extra horizontal spacing between bars in pixels. Default: 0. Example: ?bar_gap=1 |
-| `background` | query | string | — | Background fill color. Default: #fff. Use transparent for no background. Example: ?background=%23f8fafc |
-| `margin` | query | number | — | Uniform margin around the barcode in pixels. Default: 10. Overridden per side by margin_top/bottom/left/right. Example: ?margin=6 |
-| `margin_top` | query | number | — | Top margin in pixels (overrides margin). Example: ?margin_top=4 |
-| `margin_bottom` | query | number | — | Bottom margin in pixels (overrides margin). Example: ?margin_bottom=4 |
-| `margin_left` | query | number | — | Left margin in pixels (overrides margin). Example: ?margin_left=8 |
-| `margin_right` | query | number | — | Right margin in pixels (overrides margin). Example: ?margin_right=8 |
-| `rotation` | query | number (`0`, `90`, `180`, `270`) | — | Rotate the barcode by 0, 90, 180 or 270 degrees. Default: 0. Use 90 or 270 for vertical label orientation. Example: ?rotation=90 |
-| `bearer_bars` | query | boolean | — | Add horizontal bearer bars above and below the barcode. Required for ITF-14. Default: false. Example: ?bearer_bars=true |
-| `unit` | query | string (`px`, `mm`, `in`, `cm`) | — | Measurement unit for dimensions. Default: px. Use mm, in or cm for print-ready output. Example: ?unit=mm |
-| `aria_label` | query | string | — | Accessible label added as aria-label on the SVG element. Improves screen reader support. Example: ?aria_label=EAN-13+barcode+for+product+4006381333931 |
-| `title` | query | string | — | SVG <title> element for tooltip and accessibility. Example: ?title=Product+Barcode |
-| `desc` | query | string | — | SVG <desc> element for extended accessibility description. Example: ?desc=EAN-13+encoding+GTIN+for+Nivea+cream+75ml |
-| `format` | query | string (`svg`, `png`) | — | Output format. Default: svg. Use png to get a raster image. SVG is lossless and scalable; PNG is pixel-based and suitable for email, PDF or messaging. Example: ?format=png |
-| `share` | query | boolean | — | Set share=true to persist the config and receive JSON instead of an image: { id, render_url, view_url, embed_url, expires_in }. Free plan: 3-day expiry with watermark. Paid plan: 6-month expiry, no branding. |
+| `data` | query | string | ✅ | Value to encode. Always send a string, including an all-digit GTIN. |
+| `type` | query | string (`code128`, `ean13`, `ean8`, `upca`, `upce`, `code39`) | — | Barcode symbology. **Default:** `code128`. |
+| `height` | query | number | — | Bar height in the selected unit. **Default:** `80`. |
+| `color` | query | string | — | Bar color as a CSS color. **Default:** `#000`. Paste the raw value, including `#`. |
+| `show_text` | query | boolean | — | Draw the human-readable text with the bars. |
+| `text_position` | query | string (`bottom`, `top`) | — | Position of the human-readable text. **Default:** `bottom`. |
+| `text_align` | query | string (`center`, `left`, `right`) | — | Horizontal alignment of the text. **Default:** `center`. |
+| `font_size` | query | number | — | Text size in the selected unit. **Default:** `14`. |
+| `font_family` | query | string | — | Font family of the text. **Default:** `monospace`. |
+| `bar_width` | query | number | — | Width multiplier of one module. **Default:** `2`. A higher value makes the code wider and easier to scan. |
+| `bar_gap` | query | number | — | Extra space between bars, in the selected unit. **Default:** `0`. |
+| `background` | query | string | — | Background color. **Default:** `#fff`. |
+| `margin` | query | number | — | Margin on every side. **Default:** `10`. A per-side margin overrides this value. |
+| `margin_top` | query | number | — | Top margin. It overrides `margin` on that side. |
+| `margin_bottom` | query | number | — | Bottom margin. It overrides `margin` on that side. |
+| `margin_left` | query | number | — | Left margin. It overrides `margin` on that side. |
+| `margin_right` | query | number | — | Right margin. It overrides `margin` on that side. |
+| `rotation` | query | number (`0`, `90`, `180`, `270`) | — | Rotation in degrees. **Default:** `0`. |
+| `bearer_bars` | query | boolean | — | Draw horizontal bearer bars above and below the code. |
+| `unit` | query | string (`px`, `mm`, `in`, `cm`) | — | Unit used by the dimension fields. **Default:** `px`. |
+| `aria_label` | query | string | — | Accessible name on the SVG. |
+| `title` | query | string | — | SVG title, used as a tooltip. |
+| `desc` | query | string | — | Longer SVG description for assistive tech. |
+| `format` | query | string (`svg`, `png`) | — | Output format. **Default:** `svg`. |
+| `share` | query | boolean | — | Persist the result and return share URLs instead of the image. |
 
 ### Python example
 
